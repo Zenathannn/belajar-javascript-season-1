@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hitung Total</title>
+</head>
+<body>
+    <script>
+        let harga = [10000, 35000, 60000]
+        let total = 0
+
+        for (let i = 0; i < harga.length; i ++) {
+            console.log(`Harga Belanja ke-${i+1} : Rp.${harga[i]}`)
+            total += harga[i];
+        }
+
+        console.log('Total belanjaan mu: Rp',total)
+     </script>
+</body>
+</html>

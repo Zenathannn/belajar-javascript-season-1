@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mencari Elemen Terbesar</title>
+</head>
+<body>
+    <script>
+        const data = [45, 1, 99, 12, 60];
+        let max = data[0];
+
+        for (let i = 0; i < data.length; i ++) {
+            if (data[i] >= max) {
+                max = data[i]
+            }
+        }
+
+        console.log(`angka terbesar adalah ${max}`)
+    </script>
+</body>
+</html>

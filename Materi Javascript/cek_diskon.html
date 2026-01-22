@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diskon</title>
+</head>
+<body>
+    <style>
+        body {
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(to bottom, rgb(233, 49, 49), rgb(255, 198, 198));
+            color: rgb(0, 0, 0);
+        }
+
+        h1 {
+            color: white;
+        }
+        
+        h6 {
+            margin-top: -10px;
+        }
+
+        section {
+            background-color: white;
+            padding: 5px;
+            width: 450px;
+            border-radius: 20px;
+            box-shadow: 0 0 5px #0E2148;
+
+            left: 50%;
+            position: absolute;
+            transform: translateX(-50%); 
+        }
+
+        td {
+            padding: 10px;
+        }
+
+        button {
+            width: 80px;
+            border-radius: 20px;
+            color: white;
+            background-color: red;
+            transition: 200ms;
+            margin-bottom: 20px;
+        }
+
+        button:hover {
+            width: 150px;
+            color: rgb(255, 255, 255);
+            background-color: rgb(199, 0, 0);
+            transition: 200ms;
+        }
+
+        #hasil {
+            color: red;
+            font-size: 20px;
+            font-weight: bold;
+            margin: 10px 0;
+            text-align: center;
+        }
+
+        #detail {
+            background: #f8f8f8;
+            border-radius: 10px;
+            padding: 10px 15px;
+            font-size: 14px;
+            line-height: 1.5;
+            box-shadow: inset 0 0 5px rgba(0,0,0,0.1);
+            text-align: left;
+        }
+
+    </style>
+    <section id="form">
+        <center>
+            <h2>CEK DISKON SPESIAL MU</h2>
+            <h6>Syarat dan Ketenuan Berlaku !</h6>
+            <table>
+                <tr>
+                    <td>Nama Kamu</td>
+                    <td>:</td>
+                    <td><input type="text" id="nama" placeholder="contoh; FAIZ"></td>
+                </tr>
+                <tr>
+                    <td>Total Belanja Kamu</td>
+                    <td>:</td>
+                    <td><input type="text" id="total" placeholder="contoh; 100000"></td>
+                </tr>
+                <tr>
+                    <td>Punya Kartu Member</td>
+                    <td>:</td>
+                    <td><input type="checkbox" id="member">Iya</td>
+                </tr>
+                <tr>
+                    <td colspan="3">
+                        <h3 id="hasil"></h3>
+                        <h4 id="detail"></h4>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="3"><center><button onclick="hitung()">Cek</button></center></td>
+                </tr>
+            </table>
+        </center>
+    </section>
+</body>
+<script>
+    function hitung() { 
+        let nama = document.getElementById("nama").value;
+        let total = Number(document.getElementById("total").value);
+        let member = document.getElementById("member").checked;
+
+        let batas2 = 100000;
+        let diskon = 0;
+
+        if (total >= 100000) {
+            diskon = 0.35;
+        } else if (total >= 50000) {
+            diskon = 0.15;
+        } else {  
+            diskon = 0;
+        }
+
+        if (member === true) {
+            diskon += 0.10;
+        }
+
+        let diskonPersen = diskon * 100;
+        let potongan = total * diskon;
+        let bayar = total - potongan;
+         
+        if (diskon === 0) {
+            document.getElementById("hasil").innerText = `YAHH, ${nama} GA DAPET DISKON 😔`;
+        } else {
+            document.getElementById("hasil").innerText = `SELAMAT ${nama}, KAMU DAPAT DISKON 😁`;
+            document.getElementById("detail").innerHTML = `
+            Harga awal : Rp.${total.toLocaleString("id-ID")} <br>
+            Diskon :  ${diskonPersen.toFixed(0)}% <br>
+            Harga akhir : Rp.${bayar.toLocaleString("id-ID")}`;
+        }
+    }
+</script>
+</html>  

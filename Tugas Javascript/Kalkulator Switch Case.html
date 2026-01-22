@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Switch case</title>
+</head>
+
+<body>
+    <script>
+        let angka1 = 70
+        let angka2 = 7
+        let hasil
+
+        let operator = "/"
+
+        switch (operator) {
+            case "+":
+                hasil = angka1 + angka2
+                document.write("<h2>KALKULATOR PENJUMLAHAN</h2> <br> hasil dari " + angka1 + " + " + angka2 + " adalah " + hasil)
+                break
+            case "-":
+                hasil = angka1 - angka2
+                document.write("<h2>KALKULATOR PENGURANGAN</h2> <br> hasil dari " + angka1 + " - " + angka2 + " adalah " + hasil)
+                break
+            case "*":
+                hasil = angka1 * angka2
+                document.write("<h2>KALKULATOR PERKALIAN</h2> <br> hasil dari " + angka1 + " * " + angka2 + " adalah " + hasil)
+                break
+            case "/":
+                if (angka2 === 0) {
+                    document.write("<h2>KALKULATOR PEMBAGIAN</h2> <br> Error, tidak bisa membagi dengan 0")
+                    break
+                } else {
+                    hasil = angka1 / angka2
+                    document.write("<h2>KALKULATOR PEMBAGIAN</h2> <br> hasil dari  " + angka1 + " / " + angka2 + " adalah " + hasil)
+                    break
+                }
+            case "%":
+                if (angka2 === 0) {
+                    document.write("<h2>KALKULATOR MODULUS</h2> <br> Error, tidak bisa membagi dengan 0")
+                    break
+                } else {
+                    hasil = angka1 % angka2
+                    document.write("<h2>KALKULATOR MODULUS</h2> <br> hasil dari " + angka1 + " % " + angka2 + " adalah " + hasil)
+                    break
+                }
+            default:
+                document.write("woy masukan yang benar cokkk")
+
+        }
+    </script>
+</body>
+
+</html>

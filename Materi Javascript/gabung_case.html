@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gabung <HTML></HTML></title>
+</head>
+<body>
+    <script>
+        let bulan = 2 //Februari
+
+        let musim
+
+        switch(bulan) {
+
+            case 12:
+            case 1:
+            case 2:
+                musim = "Musim Dingin"
+                break
+            case 3:
+            case 4:
+            case 5:
+                musim = "Musim Semi"
+                break
+            case 6:
+            case 7:
+            case 8:
+                musim = "Musim Panas"
+                break
+            case 9:   
+            case 10:
+            case 11:
+                musim = "Musim Gugur"
+                break
+            default:
+                musim = "bulan tidak valid"
+        }
+
+        document.write("Bulan ke " + bulan + " adalah " + musim)
+    </script>
+</body>
+</html>
